@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteWorkspacePacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -42,7 +39,7 @@ public class ConfirmDeleteWorkspaceScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteWorkspacePacket(modName));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteWorkspace(modName);
         if (listParent != null) listParent.refresh();
         this.minecraft.setScreen(listParent);
     }

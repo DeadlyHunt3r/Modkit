@@ -1,8 +1,6 @@
 package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.content.block.BlockDefinition;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveBlockPacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -13,7 +11,6 @@ import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
-
 
 public class BlockEditorScreen extends ModkitBaseScreen {
 
@@ -119,14 +116,12 @@ public class BlockEditorScreen extends ModkitBaseScreen {
         updateToolNeededAvailability(toolBtn.getValue());
         y += ROW_STEP;
 
-
         lightField = new EditBox(this.font, fieldX, y, fieldW, ROW_H, Component.literal("light"));
         lightField.setMaxLength(2);
         lightField.setValue(String.valueOf(def.lightEmission));
         lightField.setFilter(s -> s.isEmpty() || s.matches("\\d{0,2}"));
         this.addRenderableWidget(lightField);
         y += ROW_STEP;
-
 
         soundGroupBtn = CycleButton.<String>builder(s -> Component.literal(cap(s)))
                 .withValues("stone", "wood", "gravel", "grass", "metal", "glass", "wool", "sand", "snow")
@@ -136,14 +131,12 @@ public class BlockEditorScreen extends ModkitBaseScreen {
         this.addRenderableWidget(soundGroupBtn);
         y += ROW_STEP;
 
-
         frictionField = new EditBox(this.font, fieldX, y, fieldW, ROW_H, Component.literal("friction"));
         frictionField.setMaxLength(5);
         frictionField.setValue(String.valueOf(def.friction));
         frictionField.setFilter(s -> s.isEmpty() || s.matches("\\d?(\\.\\d{0,3})?"));
         this.addRenderableWidget(frictionField);
         y += ROW_STEP;
-
 
         textureModeBtn = CycleButton.<String>builder(s -> Component.literal(textureModeLabel(s)))
                 .withValues("all", "front_other", "front_top_bottom", "all_unique")
@@ -153,7 +146,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
                         (btn, value) -> def.textureMode = value);
         this.addRenderableWidget(textureModeBtn);
         y += ROW_STEP;
-
 
         Button textureBtn = Button.builder(
                 Component.literal("Textures..."),
@@ -189,7 +181,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
         ).bounds(fieldX + halfBW + 6, y, halfBW, ROW_H).build();
         this.addRenderableWidget(tagsBtn);
 
-
         int footerY = panelY + panelH - 32;
         int btnW = 70;
         int gap = 6;
@@ -211,7 +202,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
                     btn -> this.minecraft.setScreen(
                             new ConfirmDeleteBlockScreen(this, modName, def.id, def.displayName))
             ).bounds(panelX + 12, footerY, 60, 20).build());
-
 
             int topRightX = panelX + panelW - 12;
             int topRightY = panelY + 6;
@@ -245,7 +235,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
 
         this.minecraft.setScreen(new BlockEditorScreen(listParent, modName, copy, true));
     }
-
 
     private void updateToolNeededAvailability(String toolValue) {
         if (requiresCorrectToolBox == null) return;
@@ -297,7 +286,7 @@ public class BlockEditorScreen extends ModkitBaseScreen {
         if (err != null) { errorMessage = err; return; }
 
         String json = GSON.toJson(def);
-        PacketDistributor.sendToServer(new SaveBlockPacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveBlock(modName, def.id, json);
         listParent.onBlockChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -310,7 +299,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
             default                 -> "All Same";
         };
     }
-
 
     @Override
     protected void renderPanelContents(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
@@ -343,7 +331,6 @@ public class BlockEditorScreen extends ModkitBaseScreen {
     private static String cap(String s) {
         return s == null || s.isEmpty() ? "" : Character.toUpperCase(s.charAt(0)) + s.substring(1);
     }
-
 
     private String dropsButtonLabel() {
         String mode = def.dropMode != null ? def.dropMode : "self";

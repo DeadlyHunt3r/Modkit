@@ -1,8 +1,6 @@
 package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.core.AuthorConfig;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SetAuthorPacket;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -54,7 +52,7 @@ public class AuthorSetupScreen extends ModkitBaseScreen {
             return;
         }
         AuthorConfig.setAuthor(val);
-        PacketDistributor.sendToServer(new SetAuthorPacket(val));
+        com.deadlyhunter.modkit.client.ClientProjectActions.setAuthor(val);
         this.minecraft.setScreen(new ModkitMainScreen());
     }
 

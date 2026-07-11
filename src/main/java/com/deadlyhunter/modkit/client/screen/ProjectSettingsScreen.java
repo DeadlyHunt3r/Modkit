@@ -2,8 +2,6 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.core.ProjectInfo;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.UpdateProjectInfoPacket;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -92,13 +90,11 @@ public class ProjectSettingsScreen extends ModkitBaseScreen {
     }
 
     private void trySave() {
-        PacketDistributor.sendToServer(new UpdateProjectInfoPacket(
-                modName,
+        com.deadlyhunter.modkit.client.ClientProjectActions.updateProjectInfo(modName,
                 displayNameField.getValue().trim(),
                 descriptionField.getValue().trim(),
                 versionField.getValue().trim(),
-                licenseBtn.getValue()
-        ));
+                licenseBtn.getValue());
         this.minecraft.setScreen(projectParent);
     }
 

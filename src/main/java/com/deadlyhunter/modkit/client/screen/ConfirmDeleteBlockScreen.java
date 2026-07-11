@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteBlockPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -45,7 +42,7 @@ public class ConfirmDeleteBlockScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteBlockPacket(modName, blockId));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteBlock(modName, blockId);
         BlockListScreen list = editorParent.getListParent();
         list.onBlockChanged();
         this.minecraft.setScreen(list);

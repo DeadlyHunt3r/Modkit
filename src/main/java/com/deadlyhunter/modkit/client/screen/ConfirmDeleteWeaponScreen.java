@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteWeaponPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -45,7 +42,7 @@ public class ConfirmDeleteWeaponScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteWeaponPacket(modName, weaponId));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteWeapon(modName, weaponId);
         WeaponListScreen list = editorParent.getListParent();
         list.onWeaponChanged();
         this.minecraft.setScreen(list);

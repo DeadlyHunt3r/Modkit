@@ -3,8 +3,6 @@ package com.deadlyhunter.modkit.client.screen;
 import com.deadlyhunter.modkit.Modkit;
 import com.deadlyhunter.modkit.content.block.BlockDefinition;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SetBlockTexturePacket;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -153,7 +151,7 @@ public class BlockTextureScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SetBlockTexturePacket(modName, def.id, face, bytes));
+        com.deadlyhunter.modkit.client.ClientProjectActions.setBlockTexture(modName, def.id, face, bytes);
         message = "Uploaded: " + (face.isEmpty() ? "base" : face);
         messageIsError = false;
         this.clearWidgets();

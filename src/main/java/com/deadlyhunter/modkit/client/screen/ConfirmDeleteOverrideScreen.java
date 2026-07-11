@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteOverridePacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -45,7 +42,7 @@ public class ConfirmDeleteOverrideScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteOverridePacket(modName, overrideId));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteOverride(modName, overrideId);
         OverrideListScreen list = editorParent.getListParent();
         list.onOverrideChanged();
         this.minecraft.setScreen(list);

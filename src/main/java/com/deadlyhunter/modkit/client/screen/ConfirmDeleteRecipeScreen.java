@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteRecipePacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -71,7 +68,7 @@ public class ConfirmDeleteRecipeScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteRecipePacket(modName, recipeId));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteRecipe(modName, recipeId);
         listScreen.onRecipeChanged();
         this.minecraft.setScreen(listScreen);
     }

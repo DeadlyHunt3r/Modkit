@@ -1,7 +1,4 @@
 package com.deadlyhunter.modkit.client.screen;
-
-import com.deadlyhunter.modkit.network.DeleteOrePacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -45,7 +42,7 @@ public class ConfirmDeleteOreScreen extends ModkitBaseScreen {
     }
 
     private void confirmDelete() {
-        PacketDistributor.sendToServer(new DeleteOrePacket(modName, oreId));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteOre(modName, oreId);
         OreListScreen list = editorParent.getListParent();
         list.onOreChanged();
         this.minecraft.setScreen(list);

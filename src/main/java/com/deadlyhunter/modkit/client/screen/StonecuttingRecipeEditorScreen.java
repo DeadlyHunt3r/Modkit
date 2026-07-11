@@ -2,8 +2,6 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition;
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition.Ingredient;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveRecipePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -12,7 +10,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
-
 
 public class StonecuttingRecipeEditorScreen extends ModkitBaseScreen {
 
@@ -192,7 +189,7 @@ public class StonecuttingRecipeEditorScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SaveRecipePacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveRecipe(modName, def.id, json);
         listParent.onRecipeChanged();
         this.minecraft.setScreen(listParent);
     }

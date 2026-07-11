@@ -3,9 +3,6 @@ package com.deadlyhunter.modkit.client.screen;
 import com.deadlyhunter.modkit.Modkit;
 import com.deadlyhunter.modkit.content.armor.ArmorSetDefinition;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveArmorPacket;
-import com.deadlyhunter.modkit.network.SetArmorTexturePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -322,7 +319,7 @@ public class ArmorSetEditorScreen extends ModkitBaseScreen {
         if (err != null) { errorMessage = err; infoMessage = null; return; }
 
         String json = GSON.toJson(def);
-        PacketDistributor.sendToServer(new SaveArmorPacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveArmor(modName, def.id, json);
         listParent.onArmorChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -384,7 +381,7 @@ public class ArmorSetEditorScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SetArmorTexturePacket(modName, fileName, kind, bytes));
+        com.deadlyhunter.modkit.client.ClientProjectActions.setArmorTexture(modName, fileName, kind, bytes);
         errorMessage = null;
         infoMessage = "Texture uploaded: " + fileName + ".png";
         this.clearWidgets();

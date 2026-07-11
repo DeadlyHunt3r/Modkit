@@ -3,9 +3,6 @@ package com.deadlyhunter.modkit.client.screen;
 import com.deadlyhunter.modkit.Modkit;
 import com.deadlyhunter.modkit.content.tool.ToolDefinition;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveToolPacket;
-import com.deadlyhunter.modkit.network.SetTexturePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -22,7 +19,6 @@ import org.lwjgl.util.tinyfd.TinyFileDialogs;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
 
 public class ToolEditorScreen extends ModkitBaseScreen {
 
@@ -337,7 +333,7 @@ public class ToolEditorScreen extends ModkitBaseScreen {
         if (err != null) { errorMessage = err; return; }
 
         String json = GSON.toJson(def);
-        PacketDistributor.sendToServer(new SaveToolPacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveTool(modName, def.id, json);
         listParent.onToolChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -384,7 +380,7 @@ public class ToolEditorScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SetTexturePacket(modName, def.id, bytes));
+        com.deadlyhunter.modkit.client.ClientProjectActions.setItemTexture(modName, def.id, bytes);
         hasTexture = true;
         errorMessage = null;
         this.clearWidgets();

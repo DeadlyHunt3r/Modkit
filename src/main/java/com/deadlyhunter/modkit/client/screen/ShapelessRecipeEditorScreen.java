@@ -2,8 +2,6 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition;
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition.Ingredient;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveRecipePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -15,7 +13,6 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-
 
 public class ShapelessRecipeEditorScreen extends ModkitBaseScreen {
 
@@ -224,7 +221,7 @@ public class ShapelessRecipeEditorScreen extends ModkitBaseScreen {
         }
 
         String json = GSON.toJson(def);
-        PacketDistributor.sendToServer(new SaveRecipePacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveRecipe(modName, def.id, json);
         listParent.onRecipeChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -247,7 +244,6 @@ public class ShapelessRecipeEditorScreen extends ModkitBaseScreen {
         gfx.drawString(this.font, "Source:",   rightLabelX, panelY + 96,  LABEL_COLOR, true);
         gfx.drawString(this.font, "Item ID:",  rightLabelX, panelY + 116, LABEL_COLOR, true);
         gfx.drawString(this.font, "Count:",    rightLabelX, panelY + 158, LABEL_COLOR, true);
-
 
         int filled = 0;
         for (Ingredient s : slots) if (s != null && !s.isEmpty()) filled++;

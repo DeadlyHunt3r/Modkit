@@ -2,8 +2,6 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition;
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition.Ingredient;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveRecipePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -12,7 +10,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
-
 
 public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
 
@@ -69,7 +66,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
         if (this.def.input == null) this.def.input = new Ingredient("mine", "");
     }
 
-
     private static String titleFor(RecipeDefinition def, boolean isNew) {
         String typeWord = switch (def.type != null ? def.type : "smelting") {
             case "blasting" -> "Blasting";
@@ -78,7 +74,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
         };
         return isNew ? "New " + typeWord + " Recipe" : "Edit: " + def.id;
     }
-
 
     private int defaultCookingTime() {
         return switch (def.type) {
@@ -104,7 +99,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
 
         boolean overrideMode = overrideCallback != null;
 
-
         idField = new EditBox(this.font, leftPanelX + 50, panelY + 26, panelW - 80, 16,
                 Component.literal("id"));
         idField.setMaxLength(40);
@@ -119,14 +113,12 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
         displayNameField.setValue(def.displayName != null ? def.displayName : "");
         if (!overrideMode) this.addRenderableWidget(displayNameField);
 
-
         Ingredient input = def.input;
         String inputLabel = (input == null || input.isEmpty()) ? "+" : "✓";
         this.addRenderableWidget(Button.builder(
                 Component.literal(inputLabel),
                 btn -> openInputPicker()
         ).bounds(leftPanelX + 16, panelY + 96, SLOT_SIZE, SLOT_SIZE).build());
-
 
         resultSourceBtn = CycleButton.<String>builder(s ->
                         Component.literal("mine".equals(s) ? "My Item" : "Custom"))
@@ -150,7 +142,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
         resultCountField.setFilter(s -> s.isEmpty() || s.matches("\\d{0,2}"));
         this.addRenderableWidget(resultCountField);
 
-
         xpField = new EditBox(this.font, leftPanelX + 70, panelY + 150, 60, 18,
                 Component.literal("xp"));
         xpField.setMaxLength(6);
@@ -164,7 +155,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
         cookingTimeField.setValue(String.valueOf(def.cookingTime > 0 ? def.cookingTime : defaultCookingTime()));
         cookingTimeField.setFilter(s -> s.isEmpty() || s.matches("\\d{0,5}"));
         this.addRenderableWidget(cookingTimeField);
-
 
         int footerY = panelY + panelH - 30;
         int btnW = 70;
@@ -240,7 +230,7 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SaveRecipePacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveRecipe(modName, def.id, json);
         listParent.onRecipeChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -263,7 +253,6 @@ public class SmeltingRecipeEditorScreen extends ModkitBaseScreen {
                     Component.literal("Replacement recipe").withStyle(ChatFormatting.GRAY),
                     labelX, panelY + 38, 0xFFFFFF);
         }
-
 
         gfx.drawString(this.font, "Input:",  labelX, panelY + 82, LABEL_COLOR, true);
         gfx.drawString(this.font, "→",       labelX + 56, panelY + 110, LABEL_COLOR, true);

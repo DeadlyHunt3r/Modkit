@@ -3,9 +3,6 @@ package com.deadlyhunter.modkit.client.screen;
 import com.deadlyhunter.modkit.Modkit;
 import com.deadlyhunter.modkit.content.block.BlockDefinition;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import com.deadlyhunter.modkit.network.DeleteBlockPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveBlockPacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -134,7 +131,7 @@ public class VariantEditorScreen extends ModkitBaseScreen {
             return;
         }
 
-        PacketDistributor.sendToServer(new SaveBlockPacket(modName, v.id, GSON.toJson(v)));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveBlock(modName, v.id, GSON.toJson(v));
         listParent.onBlockChanged();
         this.minecraft.setScreen(listParent);
     }
@@ -162,7 +159,7 @@ public class VariantEditorScreen extends ModkitBaseScreen {
 
     private void deleteVariant() {
         if (existing == null) return;
-        PacketDistributor.sendToServer(new DeleteBlockPacket(modName, existing.id));
+        com.deadlyhunter.modkit.client.ClientProjectActions.deleteBlock(modName, existing.id);
         listParent.onBlockChanged();
         this.minecraft.setScreen(listParent);
     }

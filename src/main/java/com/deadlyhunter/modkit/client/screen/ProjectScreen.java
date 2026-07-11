@@ -2,14 +2,11 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.core.ProjectInfo;
 import com.deadlyhunter.modkit.core.WorkspaceManager;
-import com.deadlyhunter.modkit.network.ExportProjectPacket;
-import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
-
 
 public class ProjectScreen extends ModkitBaseScreen {
 
@@ -33,12 +30,10 @@ public class ProjectScreen extends ModkitBaseScreen {
         int colH = 20;
         int gap = 4;
 
-
         int leftX = centerX - colW - gap / 2;
         int rightX = centerX + gap / 2;
         int startY = panelY + 50;
         int rowSpacing = colH + gap;
-
 
         addActive("Items", leftX, startY, colW, colH,
                 () -> this.minecraft.setScreen(new ItemListScreen(this, modName)));
@@ -59,12 +54,11 @@ public class ProjectScreen extends ModkitBaseScreen {
         addActive("Overrides", centerX - colW / 2, startY + 4 * rowSpacing, colW, colH,
                 () -> this.minecraft.setScreen(new OverrideListScreen(this, modName)));
 
-
         int footerY = panelY + panelH - 30;
         this.addRenderableWidget(Button.builder(
                 Component.literal("Export to .jar"),
                 btn -> {
-                    PacketDistributor.sendToServer(new ExportProjectPacket(modName));
+                    com.deadlyhunter.modkit.client.ClientProjectActions.exportProject(modName);
 
                 }
         ).bounds(centerX - 102, footerY, 100, 20).build());

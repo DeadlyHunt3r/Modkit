@@ -2,8 +2,6 @@ package com.deadlyhunter.modkit.client.screen;
 
 import com.deadlyhunter.modkit.content.recipe.RecipeDefinition;
 import com.deadlyhunter.modkit.content.recipe.RecipeOverrideDefinition;
-import net.neoforged.neoforge.network.PacketDistributor;
-import com.deadlyhunter.modkit.network.SaveOverridePacket;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.ChatFormatting;
@@ -201,7 +199,7 @@ public class OverrideEditorScreen extends ModkitBaseScreen {
         if (err != null) { errorMessage = err; return; }
 
         String json = GSON.toJson(def);
-        PacketDistributor.sendToServer(new SaveOverridePacket(modName, def.id, json));
+        com.deadlyhunter.modkit.client.ClientProjectActions.saveOverride(modName, def.id, json);
         listParent.onOverrideChanged();
         this.minecraft.setScreen(listParent);
     }
